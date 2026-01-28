@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Cormorant Garamond', serif;
+  --font-sans: 'Source Sans 3', sans-serif;
+  
+  --background: 0 0% 100%;
+  --foreground: 213 50% 15%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 213 50% 15%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 213 50% 15%;
+
+  --primary: 213 50% 15%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 213 30% 95%;
+  --secondary-foreground: 213 50% 15%;
+
+  --muted: 213 30% 95%;
+  --muted-foreground: 213 20% 40%;
+
+  --accent: 42 90% 45%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 213 30% 90%;
+  --input: 213 30% 90%;
+  --ring: 213 50% 25%;
+
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .gold-underline {
+    position: relative;
+  }
+  
+  .gold-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 3px;
+    background: #d4a012;
+  }
+  
+  .hero-pattern {
+    background-image: 
+      radial-gradient(circle at 20% 50%, rgba(212, 160, 18, 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(16, 42, 67, 0.02) 0%, transparent 50%),
+      linear-gradient(180deg, #f8fafc 0%, #ffffff 50%, #f8fafc 100%);
+  }
+  
+  .card-premium {
+    @apply bg-white border border-navy-100 rounded-xl shadow-sm;
+    background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+  }
+  
+  .card-premium-hover {
+    @apply transition-all duration-300;
+  }
+  
+  .card-premium-hover:hover {
+    @apply shadow-lg border-gold-200;
+    transform: translateY(-2px);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 160, 18, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(212, 160, 18, 0); }
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold 2s ease-in-out infinite;
+}
+
+/* Prose styles */
+.prose-listing {
+  @apply text-navy-700 leading-relaxed;
+}
+
+.prose-listing h2 {
+  @apply text-xl font-display font-semibold text-navy-900 mt-6 mb-3;
+}
+
+.prose-listing h3 {
+  @apply text-lg font-display font-semibold text-navy-900 mt-5 mb-2;
+}
+
+.prose-listing p {
+  @apply mb-4;
+}
+
+.prose-listing ul {
+  @apply list-disc pl-6 mb-4 space-y-1;
+}
+
+.prose-listing strong {
+  @apply text-navy-900 font-semibold;
+}
